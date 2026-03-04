@@ -1,0 +1,126 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Base style: Segoe MDL2 Assets glyph icon -->
+    <Style x:Key="Mdl2Style" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ══════════════ FILE ══════════════ -->
+
+    <!-- New  (E8A5 = NewWindow / blank page) -->
+    <TextBlock x:Key="NewSmallIcon"  x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE8A5;" FontSize="14"/>
+    <TextBlock x:Key="NewLargeIcon"  x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE8A5;" FontSize="28"/>
+
+    <!-- Open  (E8E5 = OpenFile) -->
+    <TextBlock x:Key="OpenSmallIcon" x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE8E5;" FontSize="14"/>
+    <TextBlock x:Key="OpenLargeIcon" x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE8E5;" FontSize="28"/>
+
+    <!-- Save  (E74E = Save / floppy) -->
+    <TextBlock x:Key="SaveSmallIcon" x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE74E;" FontSize="14"/>
+    <TextBlock x:Key="SaveLargeIcon" x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE74E;" FontSize="28"/>
+
+    <!-- ══════════════ DRAWING TOOLS ══════════════ -->
+
+    <!-- Pen  (E70F = Edit / pencil) -->
+    <TextBlock x:Key="PenSmallIcon"  x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE70F;" FontSize="14"/>
+    <TextBlock x:Key="PenLargeIcon"  x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE70F;" FontSize="28"/>
+
+    <!-- Line – diagonal drawn as a WPF Canvas shape -->
+    <Canvas x:Key="LineSmallIcon"  x:Shared="False" Width="16" Height="16">
+        <Line X1="2"  Y1="14" X2="14" Y2="2"  Stroke="#FF444444" StrokeThickness="2"   StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Canvas>
+    <Canvas x:Key="LineLargeIcon"  x:Shared="False" Width="28" Height="28">
+        <Line X1="3"  Y1="25" X2="25" Y2="3"  Stroke="#FF444444" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Canvas>
+
+    <!-- Rectangle – WPF Border shape -->
+    <Border x:Key="RectSmallIcon"  x:Shared="False"
+            Width="14" Height="11" BorderBrush="#FF444444" BorderThickness="2"
+            Background="Transparent" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <Border x:Key="RectLargeIcon"  x:Shared="False"
+            Width="26" Height="20" BorderBrush="#FF444444" BorderThickness="2.5"
+            Background="Transparent" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+    <!-- Ellipse – WPF Ellipse shape -->
+    <Ellipse x:Key="EllipseSmallIcon" x:Shared="False"
+             Width="15" Height="12" Stroke="#FF444444" StrokeThickness="2"
+             Fill="Transparent" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <Ellipse x:Key="EllipseLargeIcon" x:Shared="False"
+             Width="28" Height="22" Stroke="#FF444444" StrokeThickness="2.5"
+             Fill="Transparent" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+    <!-- Eraser  (ED60 = Eraser) -->
+    <TextBlock x:Key="EraserSmallIcon" x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xED60;" FontSize="14"/>
+    <TextBlock x:Key="EraserLargeIcon" x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xED60;" FontSize="28"/>
+
+    <!-- ══════════════ ADVANCED TOOLS ══════════════ -->
+
+    <!-- Text  (E8D2 = Font) -->
+    <TextBlock x:Key="TextSmallIcon"     x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE8D2;" FontSize="14"/>
+    <TextBlock x:Key="TextLargeIcon"     x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE8D2;" FontSize="28"/>
+
+    <!-- Fill / Bucket  (F0A6 = BucketColor) -->
+    <TextBlock x:Key="FillSmallIcon"     x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xF0A6;" FontSize="14"/>
+    <TextBlock x:Key="FillLargeIcon"     x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xF0A6;" FontSize="28"/>
+
+    <!-- Footnote / Comment  (E90A = Comment) -->
+    <TextBlock x:Key="FootnoteSmallIcon" x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE90A;" FontSize="14"/>
+    <TextBlock x:Key="FootnoteLargeIcon" x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE90A;" FontSize="28"/>
+
+    <!-- ══════════════ NAVIGATE ══════════════ -->
+
+    <!-- Zoom In  (E8A3) -->
+    <TextBlock x:Key="ZoomInSmallIcon"   x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE8A3;" FontSize="14"/>
+    <TextBlock x:Key="ZoomInLargeIcon"   x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE8A3;" FontSize="28"/>
+
+    <!-- Zoom Out  (E8A4) -->
+    <TextBlock x:Key="ZoomOutSmallIcon"  x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE8A4;" FontSize="14"/>
+    <TextBlock x:Key="ZoomOutLargeIcon"  x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE8A4;" FontSize="28"/>
+
+    <!-- Reset Zoom  (E9A7 = AspectRatio / 1:1 frame) -->
+    <TextBlock x:Key="ResetZoomSmallIcon" x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE9A7;" FontSize="14"/>
+    <TextBlock x:Key="ResetZoomLargeIcon" x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE9A7;" FontSize="28"/>
+
+    <!-- Pan / Move  (E7C4 = Move 4-way arrow) -->
+    <TextBlock x:Key="PanSmallIcon"      x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE7C4;" FontSize="14"/>
+    <TextBlock x:Key="PanLargeIcon"      x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE7C4;" FontSize="28"/>
+
+    <!-- ══════════════ HELP ══════════════ -->
+
+    <!-- Help  (E897 = Help / question mark circle) -->
+    <TextBlock x:Key="HelpSmallIcon"     x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE897;" FontSize="14"/>
+    <TextBlock x:Key="HelpLargeIcon"     x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE897;" FontSize="28"/>
+
+    <!-- About / Info  (E946 = Info) -->
+    <TextBlock x:Key="AboutSmallIcon"    x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE946;" FontSize="14"/>
+    <TextBlock x:Key="AboutLargeIcon"    x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE946;" FontSize="28"/>
+
+    <!-- ══════════════ CANVAS ══════════════ -->
+
+    <!-- Clear / Delete  (E74D = Trash / Delete) -->
+    <TextBlock x:Key="ClearSmallIcon"    x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE74D;" FontSize="14"/>
+    <TextBlock x:Key="ClearLargeIcon"    x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE74D;" FontSize="28"/>
+
+    <!-- ══════════════ PROPERTIES ══════════════ -->
+
+    <!-- Color palette  (E790 = Color) -->
+    <TextBlock x:Key="ColorSmallIcon"     x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE790;" FontSize="14"/>
+    <TextBlock x:Key="ColorLargeIcon"     x:Shared="False" Style="{StaticResource Mdl2Style}" Text="&#xE790;" FontSize="28"/>
+
+    <!-- Thickness – horizontal line representing stroke weight -->
+    <Canvas x:Key="ThicknessSmallIcon" x:Shared="False" Width="16" Height="16">
+        <Line X1="1" Y1="5"  X2="15" Y2="5"  Stroke="#FF444444" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        <Line X1="1" Y1="9"  X2="15" Y2="9"  Stroke="#FF444444" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        <Line X1="1" Y1="13" X2="15" Y2="13" Stroke="#FF444444" StrokeThickness="4"   StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Canvas>
+    <Canvas x:Key="ThicknessLargeIcon" x:Shared="False" Width="28" Height="28">
+        <Line X1="2" Y1="7"  X2="26" Y2="7"  Stroke="#FF444444" StrokeThickness="2"   StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        <Line X1="2" Y1="14" X2="26" Y2="14" Stroke="#FF444444" StrokeThickness="4"   StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        <Line X1="2" Y1="22" X2="26" Y2="22" Stroke="#FF444444" StrokeThickness="7"   StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Canvas>
+
+</ResourceDictionary>

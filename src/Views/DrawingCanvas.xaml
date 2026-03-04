@@ -1,0 +1,55 @@
+<UserControl x:Class="DrawingApp.Views.DrawingCanvas"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800"
+             Background="LightGray"
+             ClipToBounds="True">
+    <ScrollViewer x:Name="CanvasScrollViewer"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto"
+                  Background="LightGray">
+        <Grid x:Name="CanvasGrid"
+              MouseDown="OnMouseDown"
+              MouseMove="OnMouseMove"
+              MouseUp="OnMouseUp"
+              MouseLeave="OnMouseLeave"
+              MouseWheel="OnMouseWheel"
+              Background="Transparent"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+            <Grid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Zoom In" InputGestureText="Ctrl++" Click="ZoomIn_Click"/>
+                    <MenuItem Header="Zoom Out" InputGestureText="Ctrl+-" Click="ZoomOut_Click"/>
+                    <MenuItem Header="Reset Zoom" InputGestureText="Ctrl+0" Click="ResetZoom_Click"/>
+                    <Separator/>
+                    <MenuItem Header="Clear Canvas" Click="ClearCanvas_Click"/>
+                    <MenuItem Header="Resize Canvas" Click="ResizeCanvas_Click"/>
+                </ContextMenu>
+            </Grid.ContextMenu>
+            <Grid.LayoutTransform>
+                <ScaleTransform x:Name="CanvasScale" ScaleX="1" ScaleY="1"/>
+            </Grid.LayoutTransform>
+            <Border Background="White" 
+                    BorderBrush="DarkGray" 
+                    BorderThickness="1"
+                    Effect="{StaticResource CanvasShadow}">
+                <Grid>
+                    <Image x:Name="CanvasImage" 
+                           Stretch="None"
+                           RenderOptions.BitmapScalingMode="NearestNeighbor"
+                           RenderOptions.EdgeMode="Aliased"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Top"/>
+                    <Canvas x:Name="PreviewCanvas" 
+                            IsHitTestVisible="False"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

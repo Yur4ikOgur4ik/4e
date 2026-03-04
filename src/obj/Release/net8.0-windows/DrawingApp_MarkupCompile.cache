@@ -1,0 +1,20 @@
+﻿DrawingApp
+
+
+winexe
+C#
+.cs
+E:\HSE\ланин 2 курс\CascadeProjects\windsurf-project\src\obj\Release\net8.0-windows\
+DrawingApp
+none
+false
+TRACE;RELEASE;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+E:\HSE\ланин 2 курс\CascadeProjects\windsurf-project\src\App.xaml
+12-1470848232
+
+57-1051637587
+2451129732503
+MainWindow.xaml;MainWindowWithDocking.xaml;Views\AboutDialog.xaml;Views\Docking\LayersPanel.xaml;Views\Docking\PropertiesPanel.xaml;Views\Docking\ToolPalettePanel.xaml;Views\DrawingCanvas.xaml;Views\FootnoteToolDialog.xaml;Views\ProgressDialog.xaml;Views\ResizeCanvasDialog.xaml;Views\SettingsDialog.xaml;Views\TextToolDialog.xaml;
+
+True
+

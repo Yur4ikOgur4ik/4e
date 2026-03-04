@@ -1,0 +1,370 @@
+<fluent:RibbonWindow x:Class="DrawingApp.MainWindow"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:fluent="urn:fluent-ribbon"
+                     xmlns:vm="clr-namespace:DrawingApp.ViewModels"
+                     xmlns:views="clr-namespace:DrawingApp.Views"
+                     Title="{Binding WindowTitle}" 
+                     Height="800" 
+                     Width="1200"
+                     WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+    
+    <Window.InputBindings>
+        <!-- File Operations -->
+        <KeyBinding Key="N" Modifiers="Ctrl" Command="{Binding NewFileCommand}"/>
+        <KeyBinding Key="O" Modifiers="Ctrl" Command="{Binding OpenFileCommand}"/>
+        <KeyBinding Key="S" Modifiers="Ctrl" Command="{Binding SaveFileCommand}"/>
+        <KeyBinding Key="S" Modifiers="Ctrl+Shift" Command="{Binding SaveFileAsCommand}"/>
+        
+        <!-- Zoom Operations -->
+        <KeyBinding Key="OemPlus" Modifiers="Ctrl" Command="{Binding ZoomInCommand}"/>
+        <KeyBinding Key="Add" Modifiers="Ctrl" Command="{Binding ZoomInCommand}"/>
+        <KeyBinding Key="OemMinus" Modifiers="Ctrl" Command="{Binding ZoomOutCommand}"/>
+        <KeyBinding Key="Subtract" Modifiers="Ctrl" Command="{Binding ZoomOutCommand}"/>
+        <KeyBinding Key="D0" Modifiers="Ctrl" Command="{Binding ResetZoomCommand}"/>
+        <KeyBinding Key="NumPad0" Modifiers="Ctrl" Command="{Binding ResetZoomCommand}"/>
+        
+        <!-- Tool Selection -->
+        <KeyBinding Key="P" Command="{Binding SelectToolCommand}" CommandParameter="Pen"/>
+        <KeyBinding Key="L" Command="{Binding SelectToolCommand}" CommandParameter="Line"/>
+        <KeyBinding Key="E" Command="{Binding SelectToolCommand}" CommandParameter="Ellipse"/>
+        <KeyBinding Key="R" Command="{Binding SelectToolCommand}" CommandParameter="Eraser"/>
+        <KeyBinding Key="F" Command="{Binding SelectToolCommand}" CommandParameter="Fill"/>
+        <KeyBinding Key="T" Command="{Binding ShowTextDialogCommand}"/>
+        <KeyBinding Key="H" Command="{Binding SelectToolCommand}" CommandParameter="Pan"/>
+        
+        <!-- Help -->
+        <KeyBinding Key="F1" Command="{Binding ShowHelpCommand}"/>
+    </Window.InputBindings>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Main Ribbon -->
+        <fluent:Ribbon Grid.Row="0" IsMinimized="False">
+            
+            <!-- Application Menu (Backstage View) -->
+            <fluent:Ribbon.Menu>
+                <fluent:Backstage>
+                    <fluent:BackstageTabControl>
+                        <fluent:BackstageTabItem Header="New" KeyTip="N">
+                            <StackPanel Margin="20">
+                                <TextBlock Text="New Drawing" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                                <TextBlock Text="Create a new blank drawing canvas." Margin="0,0,0,10"/>
+                                <fluent:Button Command="{Binding NewFileCommand}"
+                                             Header="New Drawing"
+                                             Size="Large"/>
+                            </StackPanel>
+                        </fluent:BackstageTabItem>
+                        
+                        <fluent:BackstageTabItem Header="Open" KeyTip="O">
+                            <StackPanel Margin="20">
+                                <TextBlock Text="Open Drawing" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                                <TextBlock Text="Open an existing drawing file." Margin="0,0,0,10"/>
+                                <fluent:Button Command="{Binding OpenFileCommand}"
+                                             Header="Browse..."
+                                             Size="Large"/>
+                            </StackPanel>
+                        </fluent:BackstageTabItem>
+                        
+                        <fluent:BackstageTabItem Header="Save As" KeyTip="A">
+                            <StackPanel Margin="20">
+                                <TextBlock Text="Save Drawing As" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                                <TextBlock Text="Save the current drawing with a new name or format." Margin="0,0,0,10"/>
+                                <fluent:Button Command="{Binding SaveFileAsCommand}"
+                                             Header="Save As..."
+                                             Size="Large"/>
+                            </StackPanel>
+                        </fluent:BackstageTabItem>
+                        
+                        <fluent:BackstageTabItem Header="Recent" KeyTip="R">
+                            <StackPanel Margin="20">
+                                <TextBlock Text="Recent Files" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                                <ListBox ItemsSource="{Binding RecentFiles}"
+                                         BorderThickness="0"
+                                         MaxHeight="300">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <fluent:Button Command="{Binding DataContext.OpenRecentFileCommand, RelativeSource={RelativeSource AncestorType=fluent:RibbonWindow}}"
+                                                         CommandParameter="{Binding}"
+                                                         Header="{Binding}"
+                                                         HorizontalAlignment="Stretch"
+                                                         Margin="0,2"/>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+                        </fluent:BackstageTabItem>
+                        
+                        <fluent:BackstageTabItem Header="Exit" KeyTip="X">
+                            <StackPanel Margin="20">
+                                <TextBlock Text="Exit Application" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                                <fluent:Button Command="{Binding ExitCommand}"
+                                             Header="Exit"
+                                             Size="Large"/>
+                            </StackPanel>
+                        </fluent:BackstageTabItem>
+                    </fluent:BackstageTabControl>
+                </fluent:Backstage>
+            </fluent:Ribbon.Menu>
+            
+            <!-- Home Tab -->
+            <fluent:RibbonTabItem Header="Home" KeyTip="H">
+                
+                <!-- File Group -->
+                <fluent:RibbonGroupBox Header="File" KeyTip="CB">
+                    <fluent:Button Command="{Binding NewFileCommand}"
+                                 Header="New"
+                                 Size="Large"
+                                 Icon="{StaticResource NewSmallIcon}"
+                                 LargeIcon="{StaticResource NewLargeIcon}"
+                                 ToolTip="Create new document (Ctrl+N)"
+                                 KeyTip="N"/>
+                    <fluent:Button Command="{Binding OpenFileCommand}"
+                                 Header="Open"
+                                 Size="Large"
+                                 Icon="{StaticResource OpenSmallIcon}"
+                                 LargeIcon="{StaticResource OpenLargeIcon}"
+                                 ToolTip="Open existing file (Ctrl+O)"
+                                 KeyTip="O"/>
+                    <fluent:Button Command="{Binding SaveFileCommand}"
+                                 Header="Save"
+                                 Size="Large"
+                                 Icon="{StaticResource SaveSmallIcon}"
+                                 LargeIcon="{StaticResource SaveLargeIcon}"
+                                 ToolTip="Save document (Ctrl+S)"
+                                 KeyTip="S"/>
+                </fluent:RibbonGroupBox>
+                
+                <!-- Drawing Tools Group -->
+                <fluent:RibbonGroupBox Header="Tools" KeyTip="T">
+                    <fluent:Button Command="{Binding SelectToolCommand}"
+                                 CommandParameter="Pen"
+                                 Header="Pen"
+                                 Size="Large"
+                                 Icon="{StaticResource PenSmallIcon}"
+                                 LargeIcon="{StaticResource PenLargeIcon}"
+                                 ToolTip="Pen tool for freehand drawing (P)"
+                                 KeyTip="P"/>
+                    <fluent:Button Command="{Binding SelectToolCommand}"
+                                 CommandParameter="Line"
+                                 Header="Line"
+                                 Icon="{StaticResource LineSmallIcon}"
+                                 LargeIcon="{StaticResource LineLargeIcon}"
+                                 ToolTip="Line tool for straight lines (L)"
+                                 KeyTip="L"/>
+                    <fluent:Button Command="{Binding SelectToolCommand}"
+                                 CommandParameter="Rectangle"
+                                 Header="Rectangle"
+                                 Icon="{StaticResource RectSmallIcon}"
+                                 LargeIcon="{StaticResource RectLargeIcon}"
+                                 ToolTip="Rectangle tool for drawing rectangles"
+                                 KeyTip="G"/>
+                    <fluent:Button Command="{Binding SelectToolCommand}"
+                                 CommandParameter="Ellipse"
+                                 Header="Ellipse"
+                                 Icon="{StaticResource EllipseSmallIcon}"
+                                 LargeIcon="{StaticResource EllipseLargeIcon}"
+                                 ToolTip="Ellipse tool for drawing ellipses"
+                                 KeyTip="E"/>
+                    <fluent:Button Command="{Binding SelectToolCommand}"
+                                 CommandParameter="Eraser"
+                                 Header="Eraser"
+                                 Icon="{StaticResource EraserSmallIcon}"
+                                 LargeIcon="{StaticResource EraserLargeIcon}"
+                                 ToolTip="Eraser tool (R)"
+                                 KeyTip="R"/>
+                </fluent:RibbonGroupBox>
+                
+                <!-- Advanced Tools Group -->
+                <fluent:RibbonGroupBox Header="Advanced" KeyTip="A">
+                    <fluent:Button Command="{Binding ShowTextDialogCommand}"
+                                 Header="Text"
+                                 Size="Large"
+                                 Icon="{StaticResource TextSmallIcon}"
+                                 LargeIcon="{StaticResource TextLargeIcon}"
+                                 ToolTip="Text tool with font options - opens dialog (T)"
+                                 KeyTip="X"/>
+                    <fluent:Button Command="{Binding SelectToolCommand}"
+                                 CommandParameter="Fill"
+                                 Header="Fill"
+                                 Size="Large"
+                                 Icon="{StaticResource FillSmallIcon}"
+                                 LargeIcon="{StaticResource FillLargeIcon}"
+                                 ToolTip="Paint bucket fill tool (F)"
+                                 KeyTip="F"/>
+                    <fluent:Button Command="{Binding ShowFootnoteDialogCommand}"
+                                 Header="Footnote"
+                                 Size="Large"
+                                 Icon="{StaticResource FootnoteSmallIcon}"
+                                 LargeIcon="{StaticResource FootnoteLargeIcon}"
+                                 ToolTip="Footnote callout shape with text - opens dialog"
+                                 KeyTip="N"/>
+                </fluent:RibbonGroupBox>
+                
+                <!-- Navigate Group -->
+                <fluent:RibbonGroupBox Header="Navigate" KeyTip="V">
+                    <fluent:Button Command="{Binding SelectZoomInToolCommand}"
+                                 Header="Zoom In"
+                                 Icon="{StaticResource ZoomInSmallIcon}"
+                                 LargeIcon="{StaticResource ZoomInLargeIcon}"
+                                 ToolTip="Zoom in tool - click on canvas to zoom in"
+                                 KeyTip="+"/>
+                    <fluent:Button Command="{Binding SelectZoomOutToolCommand}"
+                                 Header="Zoom Out"
+                                 Icon="{StaticResource ZoomOutSmallIcon}"
+                                 LargeIcon="{StaticResource ZoomOutLargeIcon}"
+                                 ToolTip="Zoom out tool - click on canvas to zoom out"
+                                 KeyTip="-"/>
+                    <fluent:Button Command="{Binding SelectToolCommand}"
+                                 CommandParameter="Pan"
+                                 Header="Pan"
+                                 Icon="{StaticResource PanSmallIcon}"
+                                 LargeIcon="{StaticResource PanLargeIcon}"
+                                 ToolTip="Pan tool - drag to navigate canvas"
+                                 KeyTip="H"/>
+                </fluent:RibbonGroupBox>
+                
+                <!-- Properties Group -->
+                <fluent:RibbonGroupBox Header="Properties" KeyTip="PR">
+                    
+                    <!-- Color picker: dropdown showing full Fluent color gallery -->
+                    <fluent:DropDownButton Header="Color" Size="Large" KeyTip="C"
+                                          ToolTip="Select drawing color">
+                        <fluent:DropDownButton.LargeIcon>
+                            <Grid Width="28" Height="28">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="7"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0"
+                                           FontFamily="Segoe MDL2 Assets" Text="&#xE790;" FontSize="18"
+                                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                <Rectangle Grid.Row="1" Margin="2,1"
+                                           Fill="{Binding DataContext.CurrentColor,
+                                                          RelativeSource={RelativeSource AncestorType=fluent:RibbonWindow},
+                                                          Converter={StaticResource ColorToBrushConverter}}"/>
+                            </Grid>
+                        </fluent:DropDownButton.LargeIcon>
+                        <fluent:ColorGallery SelectedColor="{Binding CurrentColor, Mode=TwoWay,
+                                                                      Converter={StaticResource NullableColorToColorConverter}}"/>
+                    </fluent:DropDownButton>
+
+                    <!-- Thickness spinner: 1–50, bound TwoWay to CurrentThickness -->
+                    <fluent:Spinner Header="Size" KeyTip="T"
+                                    Icon="{StaticResource ThicknessSmallIcon}"
+                                    Value="{Binding CurrentThickness, Mode=TwoWay}"
+                                    Minimum="1" Maximum="50" Increment="1"
+                                    Width="70"
+                                    ToolTip="Pen/brush thickness (1–50 px)"/>
+
+                    <fluent:CheckBox IsChecked="{Binding IsFilled}"
+                                    Content="Fill"
+                                    ToolTip="Toggle fill for shapes"/>
+                </fluent:RibbonGroupBox>
+            </fluent:RibbonTabItem>
+            
+            <!-- View Tab -->
+            <fluent:RibbonTabItem Header="View" KeyTip="W">
+                
+                <!-- Zoom Group -->
+                <fluent:RibbonGroupBox Header="Zoom" KeyTip="Z">
+                    <fluent:Button Command="{Binding ZoomInCommand}"
+                                 Header="Zoom In"
+                                 Size="Large"
+                                 Icon="{StaticResource ZoomInSmallIcon}"
+                                 LargeIcon="{StaticResource ZoomInLargeIcon}"
+                                 ToolTip="Zoom in (Ctrl++)"
+                                 KeyTip="I"/>
+                    <fluent:Button Command="{Binding ZoomOutCommand}"
+                                 Header="Zoom Out"
+                                 Size="Large"
+                                 Icon="{StaticResource ZoomOutSmallIcon}"
+                                 LargeIcon="{StaticResource ZoomOutLargeIcon}"
+                                 ToolTip="Zoom out (Ctrl+-)"
+                                 KeyTip="O"/>
+                    <fluent:Button Command="{Binding ResetZoomCommand}"
+                                 Header="100%"
+                                 Icon="{StaticResource ResetZoomSmallIcon}"
+                                 LargeIcon="{StaticResource ResetZoomLargeIcon}"
+                                 ToolTip="Reset zoom to 100% (Ctrl+0)"
+                                 KeyTip="R"/>
+                </fluent:RibbonGroupBox>
+                
+                <!-- Show/Hide Group -->
+                <fluent:RibbonGroupBox Header="Show/Hide" KeyTip="S">
+                    <fluent:CheckBox IsChecked="{Binding IsStatusBarVisible}"
+                                    Content="Status Bar"
+                                    ToolTip="Show or hide status bar"/>
+                </fluent:RibbonGroupBox>
+            </fluent:RibbonTabItem>
+            
+            <!-- Help Tab -->
+            <fluent:RibbonTabItem Header="Help" KeyTip="Z">
+                <fluent:RibbonGroupBox Header="Help" KeyTip="H">
+                    <fluent:Button Command="{Binding ShowHelpCommand}"
+                                 Header="Help"
+                                 Size="Large"
+                                 Icon="{StaticResource HelpSmallIcon}"
+                                 LargeIcon="{StaticResource HelpLargeIcon}"
+                                 ToolTip="Show help documentation (F1)"
+                                 KeyTip="H"/>
+                    <fluent:Button Command="{Binding ShowAboutCommand}"
+                                 Header="About"
+                                 Size="Large"
+                                 Icon="{StaticResource AboutSmallIcon}"
+                                 LargeIcon="{StaticResource AboutLargeIcon}"
+                                 ToolTip="Show about dialog"
+                                 KeyTip="A"/>
+                </fluent:RibbonGroupBox>
+            </fluent:RibbonTabItem>
+            
+            <!-- Drawing Tab -->
+            <fluent:RibbonTabItem Header="Drawing" KeyTip="D">
+                <fluent:RibbonGroupBox Header="Canvas" KeyTip="C">
+                    <fluent:Button Command="{Binding ClearCanvasCommand}"
+                                 Header="Clear"
+                                 Size="Large"
+                                 Icon="{StaticResource ClearSmallIcon}"
+                                 LargeIcon="{StaticResource ClearLargeIcon}"
+                                 ToolTip="Clear canvas"
+                                 KeyTip="C"/>
+                </fluent:RibbonGroupBox>
+            </fluent:RibbonTabItem>
+        </fluent:Ribbon>
+        
+        <!-- Main Content Area -->
+        <views:DrawingCanvas x:Name="Canvas" 
+                             Grid.Row="1"
+                             Visibility="{Binding HasDocument, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+        
+        <TextBlock Grid.Row="1" 
+                   Text="Create or open a document to start drawing" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Center"
+                   FontSize="16"
+                   Foreground="Gray"
+                   Visibility="{Binding HasDocument, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+        
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="2" Visibility="{Binding IsStatusBarVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StatusBarItem Content="{Binding StatusMessage}"/>
+            <Separator/>
+            <StatusBarItem Content="{Binding CursorPosition, StringFormat='Position: {0}'}"/>
+            <Separator/>
+            <StatusBarItem Content="{Binding CurrentDocumentSize, StringFormat='Size: {0}'}"/>
+            <Separator/>
+            <StatusBarItem Content="{Binding CurrentToolName, StringFormat='Tool: {0}'}"/>
+            <Separator/>
+            <StatusBarItem Content="{Binding CurrentZoom, StringFormat='Zoom: {0:P0}'}"/>
+        </StatusBar>
+    </Grid>
+</fluent:RibbonWindow>
